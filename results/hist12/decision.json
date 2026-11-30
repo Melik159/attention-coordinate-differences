@@ -1,0 +1,30 @@
+{
+  "claims": {
+    "H1": {
+      "p_conjunction": 5.20057727104019e-15,
+      "p_holm": 1.560173181312057e-14,
+      "verdict": "CONFIRMED"
+    },
+    "H2": {
+      "p_conjunction": 3.10324336090577e-10,
+      "p_holm": 6.20648672181154e-10,
+      "verdict": "CONFIRMED"
+    },
+    "H3": {
+      "p_conjunction": 0.9999993593883603,
+      "p_holm": 0.9999993593883603,
+      "verdict": "NOT_CONFIRMED"
+    }
+  },
+  "checks": {
+    "models": 240,
+    "document_evaluations": 2812440,
+    "max_clean_parity": 0.0,
+    "max_uniform_prediction_change": {
+      "standard": 34.31542205810547,
+      "ye": 27.757232666015625,
+      "path": 6.67572021484375e-06,
+      "center": 6.67572021484375e-06
+    }
+  }
+}

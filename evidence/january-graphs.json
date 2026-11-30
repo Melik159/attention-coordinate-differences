@@ -1,0 +1,82 @@
+[
+  {
+    "directory_label": "differential",
+    "run": "20240102-124339",
+    "epochs": 10,
+    "saved_model_sha256": "8bc2351552bbb424573c1706c319b7a957d76cd2b93b195e8ef632b244a74901",
+    "reachable_operations": {
+      "BiasAdd": 1,
+      "Cast": 1,
+      "Const": 1,
+      "Identity": 4,
+      "MatMul": 1,
+      "Mean": 1,
+      "NoOp": 2,
+      "Placeholder": 1,
+      "ReadVariableOp": 2,
+      "ResourceGather": 1,
+      "StatefulPartitionedCall": 2,
+      "VarHandleOp": 3
+    }
+  },
+  {
+    "directory_label": "differentialSum",
+    "run": "20240102-124634",
+    "epochs": 10,
+    "saved_model_sha256": "8bc2351552bbb424573c1706c319b7a957d76cd2b93b195e8ef632b244a74901",
+    "reachable_operations": {
+      "BiasAdd": 1,
+      "Cast": 1,
+      "Const": 1,
+      "Identity": 4,
+      "MatMul": 1,
+      "Mean": 1,
+      "NoOp": 2,
+      "Placeholder": 1,
+      "ReadVariableOp": 2,
+      "ResourceGather": 1,
+      "StatefulPartitionedCall": 2,
+      "VarHandleOp": 3
+    }
+  },
+  {
+    "directory_label": "scaled_dot_product",
+    "run": "20240102-124744",
+    "epochs": 10,
+    "saved_model_sha256": "8bc2351552bbb424573c1706c319b7a957d76cd2b93b195e8ef632b244a74901",
+    "reachable_operations": {
+      "BiasAdd": 1,
+      "Cast": 1,
+      "Const": 1,
+      "Identity": 4,
+      "MatMul": 1,
+      "Mean": 1,
+      "NoOp": 2,
+      "Placeholder": 1,
+      "ReadVariableOp": 2,
+      "ResourceGather": 1,
+      "StatefulPartitionedCall": 2,
+      "VarHandleOp": 3
+    }
+  },
+  {
+    "directory_label": "cosine_similarity",
+    "run": "20240102-124855",
+    "epochs": 10,
+    "saved_model_sha256": "8bc2351552bbb424573c1706c319b7a957d76cd2b93b195e8ef632b244a74901",
+    "reachable_operations": {
+      "BiasAdd": 1,
+      "Cast": 1,
+      "Const": 1,
+      "Identity": 4,
+      "MatMul": 1,
+      "Mean": 1,
+      "NoOp": 2,
+      "Placeholder": 1,
+      "ReadVariableOp": 2,
+      "ResourceGather": 1,
+      "StatefulPartitionedCall": 2,
+      "VarHandleOp": 3
+    }
+  }
+]

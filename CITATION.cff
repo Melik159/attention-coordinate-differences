@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this independent research manuscript and specify the repository revision."
+title: "When do differences between attention coordinates stabilize predictions?"
+authors:
+  - family-names: Lemariey
+    given-names: Mélik
+date-released: 2026-11-30
+version: 0.1.0
+type: software
+repository-code: "https://github.com/Melik159/attention-coordinate-differences"

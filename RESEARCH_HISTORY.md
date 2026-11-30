@@ -1,0 +1,5 @@
+# Research history
+
+Mélik Lemariey's earliest surviving experiments in this line date to December 2023. On 28 December two private exports recorded neighboring-token representation differences. Within the following week the prototypes explored a Manhattan proximity score, a finite form of the Leibniz product rule (2 January 2024), and a product of adjacent-coordinate differences (3 January 2024). See the [dated evidence, hashes and scope of verification](evidence/README.md).
+
+In 2026 the saved January inference graphs were inspected. A pooling classifier explained those early predictions. Reconstruction then moved the January feature-coordinate operator onto the executed attention path. The [three-way comparison](experiments/hist11/PROTOCOL.md) tested its performance on held-out text. The [robustness study](experiments/hist12/PROTOCOL.md) added a trained centered comparator and deliberately perturbed the frozen projections. Its [paired results](results/hist12/contrasts.csv) include both the benefit under smooth drift and the reversal when the same drift entries are shuffled.

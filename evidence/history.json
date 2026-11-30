@@ -1,0 +1,27 @@
+[
+  {
+    "file": "differences.csv",
+    "mtime_utc": "2023-12-28T12:04:33.524137000Z",
+    "sha256": "bb5c7508ae712f469c0d54c39fe5bd18e3e50d7e348972da70592a930f8e1523"
+  },
+  {
+    "file": "differences.json",
+    "mtime_utc": "2023-12-28T09:08:14.338029000Z",
+    "sha256": "0ee643a8a74fdd09dcce1934e2232358f78bd39d7eb710dc04b7e1ff94fc32b5"
+  },
+  {
+    "file": "transformer_script.py",
+    "mtime_utc": "2023-12-29T15:40:16.329031000Z",
+    "sha256": "e39fc55f91fc86e85105fbe96421bc8f2712f429886c2c7d4316951419b34d49"
+  },
+  {
+    "file": "CustomMultiHeadAttention.py",
+    "mtime_utc": "2024-01-02T12:53:54.496281000Z",
+    "sha256": "145df045084628fc71d56c5fd9e74fcdcdd68cd6fc86bcd68ef2dd776dc890c0"
+  },
+  {
+    "file": "MultiHead.py",
+    "mtime_utc": "2024-01-03T14:21:21.686177000Z",
+    "sha256": "c99eec9d843db90b8cbd10597c52e4191d3e19de6b4d2ea2543e886e236f5c44"
+  }
+]

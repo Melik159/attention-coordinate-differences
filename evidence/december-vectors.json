@@ -1,0 +1,30 @@
+[
+  {
+    "checkpoint": "google-bert/bert-base-uncased",
+    "tokenizer_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "export": "differences.json",
+    "weight_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "shape": [
+      231,
+      768
+    ],
+    "all_pair_labels_match": true,
+    "absolute_tolerance": 0.0001,
+    "max_absolute_error": 9.5367431640625e-06,
+    "rmse": 5.952978216545208e-07
+  },
+  {
+    "checkpoint": "FacebookAI/roberta-base",
+    "tokenizer_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "export": "differences.csv",
+    "weight_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "shape": [
+      509,
+      768
+    ],
+    "all_pair_labels_match": true,
+    "absolute_tolerance": 0.0001,
+    "max_absolute_error": 8.58306884765625e-06,
+    "rmse": 3.745390815501023e-07
+  }
+]
