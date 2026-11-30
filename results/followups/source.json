@@ -1,0 +1,24 @@
+{
+  "dataset": "Dataset for Surface Enhanced Raman Spectroscopy for quantitative analysis: results of a large-scale European multi-instrument interlaboratory study",
+  "attribution": "Fornasaro et al.",
+  "doi": "10.5281/zenodo.3572359",
+  "paper": "10.1021/acs.analchem.9b05658",
+  "license": "CC-BY-4.0",
+  "original_csv": "https://zenodo.org/api/records/3572359/files/ILSdata.csv/content",
+  "files": [
+    {
+      "file": "ILSdata.csv",
+      "bytes": 10152388,
+      "upstream_md5": "md5:0f77151643c10f53d871e58bd973e485",
+      "sha256": "dbd03d2973c42d44c60a9d12d0c878cf3ea17902443a8febc056706610baab7d",
+      "use": "scored"
+    },
+    {
+      "file": "Dataset.zip",
+      "bytes": 47184500,
+      "upstream_md5": "md5:4bbdc52f3eea95f25a30595dd30fd03a",
+      "sha256": "e720705108ca47e9728190a0e26e84d1a7d2e34eec2ce5598a845ea870f9558d",
+      "use": "retrieved original spectra archive"
+    }
+  ]
+}

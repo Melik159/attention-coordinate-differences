@@ -12,6 +12,6 @@ In an initial experiment on TinyStories, a collection of short stories, I introd
 
 **WikiText-2 tells a different story.** Under the same drift, my mechanism matched just 0.28% of the words, compared with 0.42% for standard attention and 1.17% for Ye. On clean text, I found it chose the unknown symbol at 98.68% of positions where a word was expected. A model can be remarkably stable while giving an answer that is almost always unusable.
 
-Here is the contribution I can defend. In these small models on TinyStories, comparing differences between neighboring coordinates protects correct predictions against a smooth disturbance. To see whether that helps in spectroscopy or vibration monitoring, I would test whether a weak peak on a real instrument stays detectable as the spectral background drifts.
+Three further tests narrowed the claim. On 512 new stories, my mechanism still finds 31.67% of the words under smooth drift, compared with 16.64% for standard attention. On WikiText-2, even when the models can spell every word, Ye remains slightly ahead on average. On Raman spectra from 15 laboratories, conventional baseline correction detects low-concentration adenine better on average in the group with the largest background changes.
 
-*Private review links.* [Code and results](https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness) · [English preprint](https://github.com/Melik159/attention-coordinate-differences/blob/main/paper/en/preprint.pdf).
+*Private review links.* [Code and results](https://github.com/Melik159/attention-coordinate-differences/tree/main/results/followups) · [English preprint](https://github.com/Melik159/attention-coordinate-differences/blob/main/paper/en/preprint.pdf).

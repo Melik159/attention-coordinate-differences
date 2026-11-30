@@ -382,4 +382,57 @@ conditions are available in the
 \href{https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness}{reproducibility
 supplement}.
 
+\newpage
+
+\section{Three further tests --- replication, vocabulary and physical
+measurements}\label{three-further-tests-replication-vocabulary-and-physical-measurements}
+
+The decision rules were recorded before computing the three follow-up
+outcomes. Both language tasks evaluate exact first-choice whole words.
+The instrument task evaluates low-concentration adenine detection in a
+prespecified spectral band.
+
+\textbf{New stories.} On 512 other TinyStories passages and four fresh
+noise draws, 30 paired initializations per operator score 14,469 words.
+Under unit smooth drift, differencing matches 31.67\% of words, standard
+attention 16.64\%, Ye 10.28\% and centering 15.97\%. Clean differencing
+matches 31.87\%. It retains 97.37\% of the words it initially predicted
+correctly. Shuffling the same drift values reduces its accuracy to
+12.28\%. All four prespecified contrasts clear the one-point margin
+under paired resampling of stories and seeds. This is a replication on
+independent texts and perturbations using the original frozen weights.
+
+\textbf{Subword WikiText-2.} A shared 1,024-entry BPE vocabulary can
+spell every normalized test word. Each model must generate its own
+pieces through the word boundary. After 24 validation-selection fits and
+40 fits across ten paired seeds, accuracy under drift is 5.52\% for
+differencing, 4.01\% for standard attention, 5.89\% for Ye, and 4.69\%
+for centering. The paired difference against Ye is −0.37 percentage
+points, 95\% CI {[}−1.07, +0.32{]}. Of 2,028 frozen word cases, none of
+the four operators correctly generated any of the 810 previously
+out-of-vocabulary words under smooth drift. The ability to encode a word
+therefore does not ensure that these small models will predict it. The
+transfer criterion against all three comparators was not met.
+
+\textbf{Measured Raman spectra.} We used the 3,516 SERS spectra from the
+interlaboratory study by Fornasaro et al.~Weak concentrations and blanks
+are identified independently of the scores. The query contains
+intensities in wavenumber order; keys are class templates estimated
+without the held-out laboratory. A conventional method integrates the
+peak after linear baseline correction. In the high-background-change
+subgroup, 12 labs contain both classes (64 positive observations and 43
+blanks after grouping). Sensitivity at 5\% false positives, interpolated
+on the ROC curve and averaged across labs, is 73.96\% for differencing,
+86.11\% for ordinary dot products, and 86.31\% for corrected peak area.
+This configuration does not establish an application advantage. Measured
+changes across batches combine several sources of variation. Isolating
+temporal drift on a single unchanged aliquot remains open.
+\href{https://doi.org/10.5281/zenodo.3572359}{Original dataset} ·
+\href{https://doi.org/10.1021/acs.analchem.9b05658}{Source publication}.
+
+Commands, memberships, decisions, and seed- or lab-level outcomes appear
+in the
+\href{https://github.com/Melik159/attention-coordinate-differences/tree/main/results/followups}{three-test
+report}.
+
 \end{document}

@@ -1,0 +1,20 @@
+{
+  "vocabulary": 1024,
+  "train_rows": 10240,
+  "valid_rows": 256,
+  "test_rows": 507,
+  "word_cases": 2028,
+  "previously_unknown": 810,
+  "unknown_pieces": 0,
+  "hashes": {
+    "train_y": "f0191909147f94f149f7f82f7c5fea00031a97551cc41a9e9f5be2aa82879ffd",
+    "train_x": "2310ab0390f3ca3cee672be422c715c8aae9efb1eb285b0a7e971ada1082a132",
+    "valid_y": "b2d63e67528ba97c12c91491369c11228c90c8f47e4c9ec82a79e364f87d96b9",
+    "valid_x": "89d4a1f62c733425f28a29c0f2eb784bc19194c51deb7db1b5c180ba3926e36c",
+    "contexts": "37e857143f9188d662243111cb3a27342a222fdbe0cc5d19288614a17480c87d",
+    "targets": "d0beeed118c6687f404d9cecabf3a450616a37fb450de8b6832a5352a841e579",
+    "oov": "a9a688a0e4fdba893c1294fa2949a7e5217667c3fd9f59d7d25d7281c2a8f608",
+    "groups": "60422fd6cd23902ef92df248909ce496e63c69398a86f5abb68ce220987e6768"
+  },
+  "tokenizer": "61535662b8cf9291e63a44c7e61cd31649efe48aa6e12f8c1a5c9de697d0e223"
+}

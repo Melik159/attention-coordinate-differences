@@ -1,0 +1,157 @@
+{
+  "raw_spectra": 3516,
+  "with_complete_window": 3516,
+  "paired_batch_observations": 232,
+  "weak_levels_by_method": {
+    "cAg@785": [
+      0.2,
+      0.23
+    ],
+    "sAg@532": [
+      0.93,
+      1.0
+    ],
+    "sAg@785": [
+      0.93,
+      1.0
+    ],
+    "cAg@532": [
+      0.2,
+      0.23
+    ],
+    "cAu@785": [
+      0.09,
+      0.1
+    ],
+    "sAu@785": [
+      0.47,
+      0.5
+    ]
+  },
+  "axis": [
+    691,
+    694,
+    697,
+    700,
+    703,
+    706,
+    709,
+    712,
+    715,
+    718,
+    721,
+    724,
+    727,
+    730,
+    733,
+    736,
+    739,
+    742,
+    745,
+    748,
+    751,
+    754,
+    757,
+    760,
+    763,
+    766,
+    769,
+    772
+  ],
+  "source_sha256": "dbd03d2973c42d44c60a9d12d0c878cf3ea17902443a8febc056706610baab7d",
+  "summary": [
+    {
+      "stratum": "all",
+      "operator": "standard",
+      "labs": 15,
+      "tpr_at_fpr05": 0.9196428571428572,
+      "test_fpr": 0.041666666666666664,
+      "test_tpr": 0.7966269841269841,
+      "positives": 155,
+      "blanks": 77
+    },
+    {
+      "stratum": "all",
+      "operator": "path",
+      "labs": 15,
+      "tpr_at_fpr05": 0.8577380952380952,
+      "test_fpr": 0.041666666666666664,
+      "test_tpr": 0.8049603174603174,
+      "positives": 155,
+      "blanks": 77
+    },
+    {
+      "stratum": "all",
+      "operator": "permuted_path",
+      "labs": 15,
+      "tpr_at_fpr05": 0.9293650793650794,
+      "test_fpr": 0.041666666666666664,
+      "test_tpr": 0.8325396825396825,
+      "positives": 155,
+      "blanks": 77
+    },
+    {
+      "stratum": "all",
+      "operator": "baseline_area",
+      "labs": 15,
+      "tpr_at_fpr05": 0.8944444444444445,
+      "test_fpr": 0.04444444444444444,
+      "test_tpr": 0.7424603174603175,
+      "positives": 155,
+      "blanks": 77
+    },
+    {
+      "stratum": "high_shift",
+      "operator": "standard",
+      "labs": 12,
+      "tpr_at_fpr05": 0.861111111111111,
+      "test_fpr": 0.03472222222222222,
+      "test_tpr": 0.7534722222222222,
+      "positives": 64,
+      "blanks": 43
+    },
+    {
+      "stratum": "high_shift",
+      "operator": "path",
+      "labs": 12,
+      "tpr_at_fpr05": 0.7395833333333334,
+      "test_fpr": 0.03472222222222222,
+      "test_tpr": 0.7118055555555555,
+      "positives": 64,
+      "blanks": 43
+    },
+    {
+      "stratum": "high_shift",
+      "operator": "permuted_path",
+      "labs": 12,
+      "tpr_at_fpr05": 0.8333333333333334,
+      "test_fpr": 0.048611111111111105,
+      "test_tpr": 0.8055555555555555,
+      "positives": 64,
+      "blanks": 43
+    },
+    {
+      "stratum": "high_shift",
+      "operator": "baseline_area",
+      "labs": 12,
+      "tpr_at_fpr05": 0.8630952380952381,
+      "test_fpr": 0.05555555555555555,
+      "test_tpr": 0.7743055555555555,
+      "positives": 64,
+      "blanks": 43
+    }
+  ],
+  "contrasts": {
+    "standard": {
+      "labs": 12,
+      "path_minus_other": -0.12152777777777778,
+      "lower_family95": -0.30265652429769396
+    },
+    "baseline_area": {
+      "labs": 12,
+      "path_minus_other": -0.12351190476190477,
+      "lower_family95": -0.357500208669972
+    }
+  },
+  "decision": "NOT_CONFIRMED"
+}

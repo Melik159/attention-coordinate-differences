@@ -400,4 +400,64 @@ ainsi que les douze conditions sont disponibles dans le
 \href{https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness}{complément
 de reproductibilité}.
 
+\newpage
+
+\section{Trois tests complémentaires --- réplication, vocabulaire et
+mesures
+physiques}\label{trois-tests-compluxe9mentaires-ruxe9plication-vocabulaire-et-mesures-physiques}
+
+Les règles de décision ont été consignées avant le calcul des scores des
+trois essais. Les deux tests linguistiques mesurent le mot entier
+retrouvé au premier choix. L'essai sur instrument mesure la détection
+d'adénine à faible concentration dans une bande spectrale définie avant
+analyse.
+
+\textbf{Nouvelles histoires.} Sur 512 autres passages de TinyStories et
+quatre nouveaux tirages du bruit, les 30 initialisations appariées de
+chaque opérateur évaluent 14\,469 mots. Sous dérive lisse unitaire, la
+différenciation retrouve 31,67 \% des mots, le standard 16,64 \%, Ye
+10,28 \% et le centrage 15,97 \%. Sans ajout, la différenciation en
+retrouve 31,87 \%. Elle conserve 97,37 \% des mots initialement justes.
+La permutation des mêmes valeurs ramène son exactitude à 12,28 \%. Les
+quatre contrastes dépassent la marge prévue d'un point, après
+rééchantillonnage apparié des histoires et des seeds. Il s'agit d'une
+réplication sur des textes et des perturbations indépendants, avec les
+poids d'origine.
+
+\textbf{WikiText-2 en sous-mots.} Un vocabulaire BPE commun de 1\,024
+entrées permet d'épeler tout mot normalisé du test. Chaque modèle doit
+générer lui-même les morceaux jusqu'à la fin du mot. Après 24
+entraînements de sélection sur validation et 40 entraînements sur dix
+seeds appariés, les résultats sous dérive sont de 5,52 \% pour la
+différenciation, 4,01 \% pour le standard, 5,89 \% pour Ye et 4,69 \%
+pour le centrage. L'écart apparié avec Ye est de −0,37 point, IC à 95 \%
+{[}−1,07\,; +0,32{]}. Sur 2\,028 positions gelées, les quatre opérateurs
+échouent sur les 810 mots hors de l'ancien vocabulaire sous dérive
+lisse. Pouvoir épeler ces mots ne garantit donc pas que ces petits
+modèles les trouvent. Le critère de transfert aux trois comparateurs
+n'est pas atteint.
+
+\textbf{Spectres Raman mesurés.} Nous avons utilisé les 3\,516 spectres
+SERS de l'étude interlaboratoires de Fornasaro et al.~Les faibles
+concentrations et les blancs sont identifiés indépendamment du score.
+Une requête contient les intensités par nombre d'onde, les clés sont des
+gabarits de classes appris sans le laboratoire de test. Une mesure
+conventionnelle intègre le pic après correction linéaire du fond. Dans
+le sous-groupe à fort changement de fond, 12 laboratoires disposent des
+deux classes (64 observations positives et 43 blancs après
+regroupement). La sensibilité à 5 \% de fausses alertes, interpolée sur
+les courbes ROC puis moyennée entre laboratoires, est de 73,96 \% pour
+la différenciation, 86,11 \% pour le standard et 86,31 \% pour l'aire
+corrigée. Aucun bénéfice applicatif n'est établi dans cette
+configuration. Les changements mesurés entre lots combinent plusieurs
+sources de variation. Une dérive temporelle isolée sur une même cuve
+reste à tester. \href{https://doi.org/10.5281/zenodo.3572359}{Données
+originales} ·
+\href{https://doi.org/10.1021/acs.analchem.9b05658}{Publication source}.
+
+Les commandes, partitions, décisions et résultats par seed ou par
+laboratoire sont conservés dans le
+\href{https://github.com/Melik159/attention-coordinate-differences/tree/main/results/followups}{rapport
+des trois essais}.
+
 \end{document}

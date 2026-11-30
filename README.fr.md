@@ -2,9 +2,11 @@
 
 Recherche indépendante de Mélik Lemariey. Édition privée pour relecture du 30 novembre 2026. [Prépublication française](paper/fr/preprint.pdf) · [English preprint](paper/en/preprint.pdf) · [Brouillon LinkedIn français](publications/linkedin_fr.md).
 
-Sous une dérive lisse injectée dans les requêtes et les clés, le mécanisme de différences entre coordonnées obtient une perte de test plus basse que l’attention standard, l’opérateur de Ye et le centrage sur TinyStories et WikiText-2. Lorsque l’on permute les mêmes valeurs de perturbation, le centrage reprend l’avantage sur les deux corpus. Sur TinyStories intact, Ye obtient la meilleure moyenne. La spectroscopie et la maintenance vibratoire sont des applications proposées pour une prochaine expérience.
+Sous une dérive lisse injectée dans les requêtes et les clés, le mécanisme de différences entre coordonnées obtient une perte de test plus basse que l’attention standard, l’opérateur de Ye et le centrage sur TinyStories et WikiText-2. Lorsque l’on permute les mêmes valeurs de perturbation, le centrage reprend l’avantage sur les deux corpus. Sur TinyStories intact, Ye obtient la meilleure moyenne. Un essai complémentaire en spectroscopie est documenté ci-dessous. La maintenance vibratoire reste à tester.
 
 Un [complément sur le mot effectivement écrit](results/correctness/README.md) vérifie le premier choix. Sous dérive lisse unitaire, la différenciation retrouve 31,37 % des mots sur TinyStories et 0,28 % sur WikiText-2. Ye en retrouve respectivement 10,16 % et 1,17 %.
+
+Les [trois tests complémentaires](results/followups/README.md) reproduisent le résultat sur de nouvelles histoires et documentent les limites sur WikiText-2 et sur des spectres Raman mesurés dans 15 laboratoires.
 
 ## Vérifier et réutiliser les résultats
 

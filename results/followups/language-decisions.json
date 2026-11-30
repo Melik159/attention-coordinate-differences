@@ -1,0 +1,54 @@
+{
+  "tiny_stories": 512,
+  "tiny_words": 14469,
+  "wiki_rows": 507,
+  "wiki_words": 2028,
+  "wiki_old_unknown": 810,
+  "tiny_contrasts": [
+    {
+      "comparator": "standard",
+      "delta": 0.1503052503052503,
+      "lower_family95": 0.14093869709385684
+    },
+    {
+      "comparator": "ye",
+      "delta": 0.21393035685488515,
+      "lower_family95": 0.2020089204963522
+    },
+    {
+      "comparator": "center",
+      "delta": 0.15703112401225608,
+      "lower_family95": 0.14705331470151597
+    },
+    {
+      "comparator": "path_shuffled",
+      "delta": 0.1938696523602184,
+      "lower_family95": 0.18268289971557958
+    }
+  ],
+  "wiki_contrasts": [
+    {
+      "comparator": "standard",
+      "delta": 0.015014792899408286,
+      "low95": 0.007946555642662246,
+      "high95": 0.02208303015615433,
+      "lower_family95": 0.007173447024162605
+    },
+    {
+      "comparator": "ye",
+      "delta": -0.0037475345167652862,
+      "low95": -0.010660200412679496,
+      "high95": 0.003165131379148924,
+      "lower_family95": -0.011416292969680067
+    },
+    {
+      "comparator": "center",
+      "delta": 0.008284023668639052,
+      "low95": 0.0034940262227032073,
+      "high95": 0.013074021114574896,
+      "lower_family95": 0.002970106584251643
+    }
+  ],
+  "tiny_decision": "SUPPORTED",
+  "wiki_decision": "NOT_CONFIRMED"
+}

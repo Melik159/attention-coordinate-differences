@@ -13,6 +13,8 @@ Read the [prospective intervention protocol](experiments/hist12/PROTOCOL.md), [c
 
 A later [exact-word follow-up](results/correctness/README.md) measures whether the first choice equals the word in the text. Under unit smooth drift, differencing finds 31.37% of TinyStories words and 0.28% of WikiText-2 words. Ye finds 10.16% and 1.17%, respectively.
 
+The [three follow-up tests](results/followups/README.md) replicated the TinyStories effect on new stories, tested whole-word subword generation on WikiText-2, and evaluated real Raman spectra from 15 laboratories.
+
 ## Offline statistical replay
 
 Use CPython 3.12.11 on Linux. These commands install the CPU reference stack. After dependency installation, unit tests and the statistical replay need no network, corpus or checkpoints. Run from the repository root. Required disk for raw measurements is under 40 MB compressed.

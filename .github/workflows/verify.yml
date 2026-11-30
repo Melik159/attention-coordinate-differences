@@ -24,3 +24,9 @@ jobs:
           for table in counts summary contrasts; do
             cmp "results/correctness/$table.csv" "build/correctness/replay/$table.csv"
           done
+      - name: Replay the follow-up language comparisons
+        run: |
+          python -m experiments.followups.analyze build/followups/replay --archive results/followups/language-observations.npz
+          for table in language-decisions.json language-means.csv language-seeds.csv; do
+            cmp "results/followups/$table" "build/followups/replay/$table"
+          done
