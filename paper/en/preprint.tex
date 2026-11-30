@@ -125,7 +125,9 @@ reduces absolute test loss relative to centering by 1.529 nats per
 target on TinyStories and 0.097 on WikiText-2. Shuffling the same
 perturbation entries reverses both rankings. On clean TinyStories, Ye
 has the best mean loss. The observed robustness depends on the order of
-the coordinates and the shape of the disturbance.
+the coordinates and the shape of the disturbance. An exploratory
+exact-word follow-up finds an advantage under smooth drift on
+TinyStories. On WikiText-2, Ye more often predicts the word in the text.
 
 \section{Origins and historical
 correction}\label{origins-and-historical-correction}
@@ -318,5 +320,66 @@ has not been peer-reviewed.
   \href{https://monadica.org/t/074-nova-methodus-pro-maximis-et-minimis-1684}{Texte
   latin / Latin text}.
 \end{enumerate}
+
+\newpage
+
+\section{Exploratory follow-up --- does the first choice match the
+written
+word?}\label{exploratory-follow-up-does-the-first-choice-match-the-written-word}
+
+First-choice stability and mean loss left an open question. When a model
+keeps its answer, does it keep a \textbf{correct answer}? After the
+original analysis we replayed all 240 frozen models on the same texts,
+positions and noise draws. We scored 14,456 word positions on
+TinyStories and 14,222 on WikiText-2. A token containing a letter is a
+word here, using the original lowercasing. Punctuation and pure numbers
+are excluded. Out-of-vocabulary words stay in the denominator and count
+as misses even when the model predicts the unknown symbol. A plausible
+alternative continuation can differ from the recorded one.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Corpus and mechanism & Clean & Smooth drift & Same drift shuffled \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TinyStories · Standard & 31.83\% & 16.50\% & 16.51\% \\
+TinyStories · Ye & 33.15\% & 10.16\% & 10.17\% \\
+TinyStories · Differences & 31.54\% & 31.37\% & 12.17\% \\
+TinyStories · Centering & 31.84\% & 15.90\% & 15.78\% \\
+WikiText-2 · Standard & 0.30\% & 0.42\% & 0.44\% \\
+WikiText-2 · Ye & 0.86\% & 1.17\% & 1.20\% \\
+WikiText-2 · Differences & 0.28\% & 0.28\% & 0.44\% \\
+WikiText-2 · Centering & 0.38\% & 0.45\% & 0.45\% \\
+\end{longtable}
+
+Percentage of written words ranked first, averaged over 30 seeds per
+corpus. Both interventions are at unit amplitude. Intervals below are
+pointwise paired 95\% intervals conditional on the texts and two draws.
+
+\textbf{TinyStories.} Under smooth drift, differencing retains 97.36\%
+of the words it originally predicted correctly, compared with 47.32\%
+for standard attention and 27.06\% for Ye. Across all word positions it
+loses 0.83 percentage points of correct answers and gains back 0.66. Of
+its unchanged word predictions, 32.97\% are correct. Its absolute
+advantage over standard attention is 14.86 points {[}14.27, 15.45{]}.
+Shuffling the drift reduces its accuracy to 12.17\%.
+
+\textbf{WikiText-2.} Under the same drift, the accuracy difference
+against Ye is −0.89 point {[}−1.08, −0.70{]} and against standard
+attention −0.13 point {[}−0.30, 0.03{]}. A subsequent diagnostic
+illustrates the limited value of a stable choice here. On clean text,
+differencing predicts the unknown symbol at 98.68\% of word positions,
+although 39.07\% of the actual words are out of vocabulary. Its
+favorable loss under drift does not translate into a first-choice word
+accuracy advantage on this corpus. Probability assigned to the target
+and the identity of the highest-ranked word measure different
+properties.
+
+Seed-level counts, lost and repaired correct answers, and all twelve
+conditions are available in the
+\href{https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness}{reproducibility
+supplement}.
 
 \end{document}

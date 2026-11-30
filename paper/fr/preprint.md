@@ -8,7 +8,7 @@ lang: fr
 
 # Résumé
 
-Que gagne un Transformer à comparer les écarts entre coordonnées voisines de deux vecteurs ? Nous confrontons cette règle, reconstruite à partir d’un prototype privé de janvier 2024, à l’attention standard, à l’opérateur à deux cartes de Ye et al. et à un produit scalaire centré. Sur deux corpus de texte, nous entraînons ou réutilisons quatre modèles appariés pour chacune de 30 initialisations, puis perturbons leurs requêtes et leurs clés à poids gelés. Sous une dérive interne lisse d’amplitude unitaire, la règle de différences réduit la perte de test par rapport au centrage de 1,529 nat par cible sur TinyStories et de 0,097 sur WikiText-2. Une permutation des mêmes valeurs inverse les deux classements. Sur TinyStories intact, Ye obtient la meilleure moyenne. La robustesse observée dépend donc de l’ordre des coordonnées et de la forme de la perturbation.
+Que gagne un Transformer à comparer les écarts entre coordonnées voisines de deux vecteurs ? Nous confrontons cette règle, reconstruite à partir d’un prototype privé de janvier 2024, à l’attention standard, à l’opérateur à deux cartes de Ye et al. et à un produit scalaire centré. Sur deux corpus de texte, nous entraînons ou réutilisons quatre modèles appariés pour chacune de 30 initialisations, puis perturbons leurs requêtes et leurs clés à poids gelés. Sous une dérive interne lisse d’amplitude unitaire, la règle de différences réduit la perte de test par rapport au centrage de 1,529 nat par cible sur TinyStories et de 0,097 sur WikiText-2. Une permutation des mêmes valeurs inverse les deux classements. Sur TinyStories intact, Ye obtient la meilleure moyenne. La robustesse observée dépend donc de l’ordre des coordonnées et de la forme de la perturbation. Un complément exploratoire sur le mot exact retrouve un bénéfice sous dérive lisse sur TinyStories. Sur WikiText-2, Ye prédit plus souvent le mot écrit.
 
 # Origine de la question et correction historique
 
@@ -81,3 +81,28 @@ Le [dépôt de relecture](https://github.com/Melik159/attention-coordinate-diffe
 3. Eldan et Li (2023). *TinyStories: How Small Can Language Models Be and Still Speak Coherent English?* [arXiv:2305.07759](https://arxiv.org/abs/2305.07759).
 4. Merity et al. (2016). *Pointer Sentinel Mixture Models*. [arXiv:1609.07843](https://arxiv.org/abs/1609.07843).
 5. G. W. Leibniz (1684). *Nova methodus pro maximis et minimis*. [Texte latin / Latin text](https://monadica.org/t/074-nova-methodus-pro-maximis-et-minimis-1684).
+
+\newpage
+
+# Complément exploratoire — le premier choix est-il le mot écrit ?
+
+La stabilité du premier choix et la perte moyenne laissaient une question ouverte. Un modèle qui conserve sa réponse conserve-t-il **une bonne réponse** ? Après l’analyse initiale, nous avons relu les sorties des 240 modèles gelés sur les mêmes textes, positions et tirages de bruit. Le comptage porte sur 14 456 positions de mots sur TinyStories et 14 222 sur WikiText-2. Un mot contenant une lettre compte, après la même mise en minuscules qu’à l’entraînement. La ponctuation et les nombres seuls sont exclus. Un mot absent du vocabulaire reste dans le dénominateur et vaut une erreur, même si le modèle propose le symbole « inconnu ». Une autre suite plausible peut différer de celle effectivement écrite.
+
+| Corpus et mécanisme | Intact | Dérive lisse | Même dérive permutée |
+|:--------------------|------:|-------------:|---------------------:|
+| TinyStories · Standard | 31,83 % | 16,50 % | 16,51 % |
+| TinyStories · Ye | 33,15 % | 10,16 % | 10,17 % |
+| TinyStories · Différences | 31,54 % | 31,37 % | 12,17 % |
+| TinyStories · Centrage | 31,84 % | 15,90 % | 15,78 % |
+| WikiText-2 · Standard | 0,30 % | 0,42 % | 0,44 % |
+| WikiText-2 · Ye | 0,86 % | 1,17 % | 1,20 % |
+| WikiText-2 · Différences | 0,28 % | 0,28 % | 0,44 % |
+| WikiText-2 · Centrage | 0,38 % | 0,45 % | 0,45 % |
+
+Pourcentage de mots écrits retrouvés au premier choix, en moyenne sur 30 seeds par corpus. Les perturbations sont d’amplitude unitaire. Les intervalles ci-dessous sont des IC appariés ponctuels à 95 %, conditionnels aux textes et aux deux tirages.
+
+**TinyStories.** Sous dérive lisse, la différenciation conserve 97,36 % des mots qu’elle prédisait correctement au départ, contre 47,32 % pour le standard et 27,06 % pour Ye. Sur l’ensemble des positions de mots, elle perd 0,83 point de bonnes réponses et en regagne 0,66. Parmi ses réponses inchangées, 32,97 % sont correctes. L’avantage absolu sur le standard atteint 14,86 points [14,27 ; 15,45]. Le contrôle permuté fait tomber l’exactitude à 12,17 %.
+
+**WikiText-2.** Sous la même dérive, la différence d’exactitude par rapport à Ye est de −0,89 point [−1,08 ; −0,70] et celle par rapport au standard de −0,13 point [−0,30 ; 0,03]. Un diagnostic ultérieur montre pourquoi une prédiction inchangée peut ici avoir peu de valeur. Sur texte intact, la différenciation propose « inconnu » à 98,68 % des positions de mots, alors que 39,07 % des mots écrits sont hors vocabulaire. Le gain de perte observé sous dérive sur ce corpus ne se traduit donc pas par un avantage sur le premier mot prédit. La probabilité attribuée à la cible et le mot classé premier mesurent deux propriétés distinctes.
+
+Les comptages par seed, les corrections et pertes de réponses justes ainsi que les douze conditions sont disponibles dans le [complément de reproductibilité](https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness).

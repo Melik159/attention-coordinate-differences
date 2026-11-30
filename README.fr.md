@@ -4,6 +4,8 @@ Recherche indépendante de Mélik Lemariey. Édition privée pour relecture du 3
 
 Sous une dérive lisse injectée dans les requêtes et les clés, le mécanisme de différences entre coordonnées obtient une perte de test plus basse que l’attention standard, l’opérateur de Ye et le centrage sur TinyStories et WikiText-2. Lorsque l’on permute les mêmes valeurs de perturbation, le centrage reprend l’avantage sur les deux corpus. Sur TinyStories intact, Ye obtient la meilleure moyenne. La spectroscopie et la maintenance vibratoire sont des applications proposées pour une prochaine expérience.
 
+Un [complément sur le mot effectivement écrit](results/correctness/README.md) vérifie le premier choix. Sous dérive lisse unitaire, la différenciation retrouve 31,37 % des mots sur TinyStories et 0,28 % sur WikiText-2. Ye en retrouve respectivement 10,16 % et 1,17 %.
+
 ## Vérifier et réutiliser les résultats
 
 Le [guide d’installation et d’exécution](README.md) donne les commandes complètes pour Python 3.12.11 sous Linux. Après installation, depuis la racine du dépôt, le recalcul hors ligne vérifie les deux archives de mesures puis exige une correspondance à l’octet près pour cinq fichiers.

@@ -1,0 +1,20 @@
+{
+  "tiny": {
+    "rows": 512,
+    "tokens": 16384,
+    "words": 14456,
+    "known_words": 13174,
+    "unknown_tokens": 1283,
+    "word_mask_sha256": "58a63d700d09acf25c8db9096c0f344470c26871fdebea5def655476ead55688",
+    "target_sha256": "2bbc060e53a6ecd86cc3ca4fd09488f7081188bceca7d6da83d506940472cad9"
+  },
+  "wiki": {
+    "rows": 507,
+    "tokens": 16224,
+    "words": 14222,
+    "known_words": 8665,
+    "unknown_tokens": 5768,
+    "word_mask_sha256": "8eee3d3ccefae366d76024e98f62724b6c2830cc7e51d9e85e1e022eb9b19746",
+    "target_sha256": "d6b72b3142e9a24046e0ee218a7e5e64e35c55375237ffdfd3382941771cdf53"
+  }
+}

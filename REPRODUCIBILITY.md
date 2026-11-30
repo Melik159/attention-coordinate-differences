@@ -2,11 +2,12 @@
 
 | Check | Observed on the release tree |
 |---|---|
-| Operators, normalization, graph interventions, causal masking and controls | 9 CPU tests passed. |
+| Operators, normalization, graph interventions, causal masking and controls | 11 CPU tests passed, including unknown-word scoring and transition denominators. |
 | Data reconstruction | 10,240 training prefixes and 256 validation prefixes per corpus. Reconstructed held-out inputs and targets matched the stored digests for 512 TinyStories and 507 WikiText-2 examples. |
 | Statistical replay | Source observations for 240 model–corpus–seed combinations were aggregated without retraining. All five regenerated tables/decision files matched the archived bytes. |
 | End-to-end check | Seed 41001 was refitted from data on both corpora, for all four operators, using CPU PyTorch 2.7.1. The intervention arrays for every example and condition satisfied the documented tolerances. The other 29 seeds were checked from archived observations. |
-| Manuscript | Both stand-alone LaTeX files were compiled to four-page A4 PDFs. Table values and the reported flip rates were compared with the exported means. Intervals and decisions were checked against the paired contrasts and corrected tests. |
+| Exploratory exact-word replay | All 240 archived checkpoints were verified and rescored, with every perturbed document flip count matched to its archived observation. Offline counts reproduce accuracy, transitions and paired intervals. |
+| Manuscript | Both stand-alone LaTeX files were compiled to five-page A4 PDFs. Table values and the reported flip rates were compared with the exported means. Intervals and decisions were checked against the paired contrasts and corrected tests. |
 
 The release includes a [file checksum manifest](SHA256SUMS). The two measurement ZIPs include the baseline calibration, per-document metrics and their hashes. Measurements are nested by corpus, seed and operator. Each clean condition has one draw. Each perturbed condition has two draws. Earlier evidence and protocols retain their original private status. No public protocol registry or peer review is claimed.
 

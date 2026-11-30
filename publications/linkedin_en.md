@@ -1,21 +1,17 @@
-# When does a language model stick with its first choice?
+# Does my attention mechanism hold on to the right word?
 
 *Mélik Lemariey*
 
-In December 2023, I began studying Transformer attention by looking at differences between the representations of successive words or word fragments. In the small language models I tested, my mechanism helped a model keep its prediction when neighboring coordinates experienced nearly the same shift.
+In December 2023, I began studying Transformer attention. On 2 January 2024, I put a discrete form of the Leibniz product rule into a prototype. The next day I tried a different idea: compare two lists of numbers by looking at where they rise and fall together. I had to rebuild the mechanism before I could test it, because my earliest saved models never ran that calculation.
 
-On 2 January 2024, I put a discrete form of the Leibniz product rule into a prototype to describe how the product of two quantities changes. The next day I tried another idea. To compare two lists of numbers, I look at where they rise and fall together. If one list shifts from “2, 5, 4” to “12, 15, 14,” it still rises by 3 and falls by 1. My mechanism uses those differences to compute attention. I discarded my earliest scores after finding that the saved models never ran this calculation.
+In an initial experiment on TinyStories, a collection of short stories, I introduced noise that varied smoothly from one coordinate to the next inside trained models. My model kept its first-choice token about 93 times out of 100. But if the answer was wrong to begin with, what good is keeping it?
 
-**What do the results mean?** Suppose a model reads “She opened the…” and suggests “door.” Keep the sentence fixed and perturb only the numbers inside the model. Does it still say “door”? On TinyStories, at the stronger of the two smooth-drift settings, here is how often each model **changed its first choice**.
+**So I checked the word that actually appeared in the text.** Suppose the sentence continues with “door.” If the model suggests “window,” that might make sense, but it counts as a miss. An unknown word also counts as a miss. I used the same passages and disturbances, with 30 paired initializations per corpus.
 
-- At 6.6% of positions with my mechanism.
-- At 60.0% with standard attention.
-- At 79.7% with differential attention from Ye et al.
+**On TinyStories, the mechanism preserves correct predictions.** Before the disturbance, its first choice matched 31.54% of the words. Under the stronger smooth drift, it still matched 31.37%, compared with 16.50% for standard attention and 10.16% for the operator from Ye and colleagues. Of every 100 words it originally got right, it kept about 97. That works out to about 31 correct predictions per 100 words of text. Shuffling the exact same noise values dropped its score to 12.17%.
 
-In other words, **my model kept its original answer about 93 times out of 100**, compared with 40 for standard attention and 20 for Ye. A model can stick with a wrong answer. So I also evaluated the probability it assigned to the word or word fragment that actually came next. Under the same smooth disturbance, my mechanism had the lowest mean test loss on both TinyStories and WikiText-2, with 30 initializations per corpus.
+**WikiText-2 tells a different story.** Under the same drift, my mechanism matched just 0.28% of the words, compared with 0.42% for standard attention and 1.17% for Ye. On clean text, I found it chose the unknown symbol at 98.68% of positions where a word was expected. A model can be remarkably stable while giving an answer that is almost always unusable.
 
-Then I took the exact same disturbance values and shuffled their order. This time my model changed its choice at **73.4%** of positions on TinyStories. A simple control that subtracts the mean of each vector then did better on both corpora. On undisturbed TinyStories, Ye had the lowest mean test loss. The benefit depends on the shape of the disturbance.
+Here is the contribution I can defend. In these small models on TinyStories, comparing differences between neighboring coordinates protects correct predictions against a smooth disturbance. To see whether that helps in spectroscopy or vibration monitoring, I would test whether a weak peak on a real instrument stays detectable as the spectral background drifts.
 
-Where would I test this next? In spectroscopy, neighboring wavelengths have a physical relationship. If the background drifts, could the method help recover a weak absorption peak? In vibration monitoring, could it reduce false alarms at the same fault-detection rate? To find out, I would preserve the order of the bands through the attention calculation and test the method on real instruments alongside the filters practitioners already use.
-
-*Private review links.* [Code and measurements](https://github.com/Melik159/attention-coordinate-differences) · [English preprint](https://github.com/Melik159/attention-coordinate-differences/blob/main/paper/en/preprint.pdf).
+*Private review links.* [Code and results](https://github.com/Melik159/attention-coordinate-differences/tree/main/results/correctness) · [English preprint](https://github.com/Melik159/attention-coordinate-differences/blob/main/paper/en/preprint.pdf).

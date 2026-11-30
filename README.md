@@ -11,6 +11,8 @@ Under a smooth disturbance injected into frozen query and key vectors, adjacent-
 
 Read the [prospective intervention protocol](experiments/hist12/PROTOCOL.md), [clean comparison protocol](experiments/hist11/PROTOCOL.md), [all means](results/hist12/means.csv), [paired intervals](results/hist12/contrasts.csv), [every seed](results/hist12/individual.csv), and [decisions, including the failed missing-context claim](results/hist12/decision.json). Historical evidence follows the [archive chronology](evidence/README.md).
 
+A later [exact-word follow-up](results/correctness/README.md) measures whether the first choice equals the word in the text. Under unit smooth drift, differencing finds 31.37% of TinyStories words and 0.28% of WikiText-2 words. Ye finds 10.16% and 1.17%, respectively.
+
 ## Offline statistical replay
 
 Use CPython 3.12.11 on Linux. These commands install the CPU reference stack. After dependency installation, unit tests and the statistical replay need no network, corpus or checkpoints. Run from the repository root. Required disk for raw measurements is under 40 MB compressed.
