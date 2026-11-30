@@ -1,23 +1,21 @@
-# What Leibniz led me to test in Transformer attention
+# When does a language model stick with its first choice?
 
 *Mélik Lemariey*
 
-In December 2023, I began looking into Transformer attention. My first experiment was to take a sentence and subtract the representations of each pair of neighboring tokens. Looking at those differences led me to another question. Attention compares two vectors, a query and a key. What could I learn by looking at how their product changes?
+In December 2023, I began studying Transformer attention by looking at differences between the representations of successive words or word fragments. That work led to a specific finding. When a disturbance inside a model varies smoothly across neighboring coordinates, my way of computing attention helps the model stick with its prediction.
 
-That was where the Leibniz product rule came in. When two quantities change, each contributes to the change in their product. With a finite step between observations, we can also isolate the contribution from both quantities changing together. On 2 January 2024, I put a discrete form of that rule into a prototype.
+On 2 January 2024, I put a discrete form of the Leibniz product rule into a prototype to describe how the product of two quantities changes. The next day I tried another idea. To compare two lists of numbers, I look at where they rise and fall together. If one list shifts from “2, 5, 4” to “12, 15, 14,” it still rises by 3 and falls by 1. My mechanism uses those differences to compute attention. I discarded my earliest scores after finding that the saved models never ran this calculation.
 
-The next day I tried a different idea, the one I have since been able to test. Take two short lists of numbers. Look at where each rises and where it falls. If both rise or fall in the same places, those movements contribute positively to their score. Now add 10 to every entry in one list. Its level has changed, yet every difference between neighbors is exactly the same. In my model the neighbors are coordinates *inside* a query or a key.
+**What do the results mean?** Suppose a model reads “She opened the…” and suggests “door.” Keep the sentence fixed and perturb only the numbers inside the model. Does it still say “door”? On TinyStories, at the stronger of the two smooth-drift settings, here is how often each model **changed its first choice**.
 
-**I had to discard my earliest scores.** Four classifiers I saved in January turned out to average the embeddings before making a prediction. I had written the attention code, but those classifiers never executed it. I rebuilt the mechanism and checked which computations actually influenced its output.
+- At 6.6% of positions with my mechanism.
+- At 60.0% with standard attention.
+- At 79.7% with differential attention from Ye et al.
 
-**When does the idea help?** I compared my mechanism with standard attention, the two-map operator from Ye and colleagues’ *Differential Transformer*, and a simple control that subtracts each vector’s mean. On two text corpora, with 30 paired initializations per corpus, I injected a known disturbance into each trained model. The disturbance varied smoothly from one coordinate to the next.
+In other words, **my model kept its original answer about 93 times out of 100**, compared with 40 for standard attention and 20 for Ye. A model can stick with a wrong answer. So I also evaluated the probability it assigned to the word or word fragment that actually came next. Under the same smooth disturbance, my mechanism had the lowest mean test loss on both TinyStories and WikiText-2, with 30 initializations per corpus.
 
-On TinyStories, at the stronger intensity, the model changed its first choice for the next token at **6.6%** of positions with my mechanism, **60.0%** with standard attention, and **79.7%** with Ye’s operator. Each percentage counts changes from that model’s original choice. Test loss, which also considers the token that actually came next, favored my mechanism under this disturbance on both TinyStories and WikiText-2.
+Then I took the exact same disturbance values and shuffled their order. This time my model changed its choice at **73.4%** of positions on TinyStories. A simple control that subtracts the mean of each vector then did better on both corpora. On undisturbed TinyStories, Ye had the lowest mean test loss. The benefit depends on the shape of the disturbance.
 
-Then I took **exactly the same disturbance values** and shuffled their order. On TinyStories the 6.6% became **73.4%**. Simple centering now gave a lower loss on both corpora. On undisturbed TinyStories, Ye had the best mean loss. Coordinate order is what makes the first experiment worth taking seriously and what limits how far the finding travels.
-
-**Where would I look for a practical use?** I would start with spectroscopy, where neighboring wavelengths have a physical relationship. If an instrument’s baseline drifts, could comparing local changes help recover a weak absorption peak? For vibration monitoring, I would ask a different measurable question. At the same fault-detection rate, could we reduce false alarms when the background spectrum shifts? Either experiment would need to preserve frequency or wavelength order through the attention projection, record real disturbances, and include the conventional filters a signal engineer would already use.
-
-I now have an experimental answer on two text corpora, comparing four mechanisms in small language models. What I would like to measure next is how often this particular situation arises in a real instrument.
+Where would I test this next? In spectroscopy, neighboring wavelengths have a physical relationship. If the background drifts, could the method help recover a weak absorption peak? In vibration monitoring, could it reduce false alarms at the same fault-detection rate? Both questions call for tests on real instruments alongside the filters practitioners already use.
 
 *Private review links.* [Code and measurements](https://github.com/Melik159/attention-coordinate-differences) · [English preprint](https://github.com/Melik159/attention-coordinate-differences/blob/main/paper/en/preprint.pdf).
