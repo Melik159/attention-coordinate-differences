@@ -1,6 +1,6 @@
 # When do differences between attention coordinates stabilize predictions?
 
-Independent research by Mélik Lemariey. Private review edition, 30 November 2026. [Guide français](README.fr.md) · [English preprint](paper/en/preprint.pdf) · [Prépublication française](paper/fr/preprint.pdf) · [LinkedIn drafts](publications/).
+Independent research by Mélik Lemariey. Private review edition, 30 November 2026. [Guide français](README.fr.md) · [English preprint](paper/en/preprint.pdf) · [Prépublication française](paper/fr/preprint.pdf) · [LinkedIn drafts](publications/) · [Copy-ready LinkedIn text](publications/linkedin_en.txt).
 
 Under a smooth disturbance injected into frozen query and key vectors, adjacent-coordinate differences improved held-out loss relative to standard attention, the Ye two-map operator and a trained centered dot product. Shuffling the very same entries reversed the comparison with centering on both corpora. Ye had the lowest mean clean TinyStories loss. The experiment tests selective robustness in a small language model. Its applicability to natural disturbances and ordered sensor data remains open.
 

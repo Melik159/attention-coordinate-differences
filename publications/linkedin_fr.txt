@@ -1,0 +1,15 @@
+Quand on perturbe un modèle de langage, garde-t-il le bon mot ?
+
+En décembre 2023, j’ai commencé à étudier l’attention des Transformers. Le 2 janvier 2024, j’ai intégré dans un prototype une forme discrète de la règle du produit de Leibniz pour décrire comment un produit varie quand ses deux facteurs changent. Le lendemain, j’ai essayé une autre idée. C’est elle que j’ai testée depuis.
+
+Pour comparer deux suites de nombres, mon mécanisme regarde où elles montent et descendent ensemble. Prenez la suite 2, 5, 4. Si elle devient 12, 15, 14, elle monte toujours de 3, puis descend de 1. Cela suggère une question concrète. Si des valeurs voisines à l’intérieur d’un modèle subissent presque le même décalage, peut-il continuer à prédire le bon mot ?
+
+J’ai dû écarter mes premiers scores. En vérifiant mes modèles sauvegardés, j’ai découvert qu’ils calculaient la moyenne des représentations des mots sans exécuter mon calcul d’attention. J’ai reconstruit le mécanisme, puis vérifié quel mot il proposait en premier et si c’était bien celui du texte.
+
+Après un premier essai sur TinyStories, j’ai répété l’expérience sur 512 nouveaux passages, avec 30 initialisations appariées. Sur le texte intact, mon mécanisme et l’attention standard retrouvaient chacun environ 32 mots sur 100. J’ai ensuite introduit une perturbation qui variait progressivement d’une coordonnée à la suivante, sans changer une lettre des histoires.
+
+Mon mécanisme retrouvait encore 31,67 % des mots, contre 16,64 % pour l’attention standard et 10,28 % pour l’attention différentielle de Ye et ses collègues. Sur 100 mots que mon modèle trouvait déjà correctement, il en gardait environ 97. Puis j’ai mélangé exactement les mêmes valeurs de perturbation. Son score est tombé à 12,28 %.
+
+J’ai aussi cherché les limites. Sur WikiText-2, en laissant les modèles composer chaque mot par morceaux, le mien retrouvait 5,52 % des mots sous perturbation, contre 5,89 % pour Ye. L’écart ne permet pas de départager les deux méthodes. Sur des spectres Raman mesurés dans 15 laboratoires, j’ai essayé de détecter de faibles concentrations d’adénine. Là où le fond spectral changeait le plus, la méthode classique de correction du fond faisait mieux que la mienne.
+
+Sur ces courtes histoires, comparer les variations entre coordonnées voisines a protégé des prédictions déjà justes. Il a suffi de changer l’ordre du bruit pour que cet avantage disparaisse.

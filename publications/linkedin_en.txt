@@ -1,0 +1,15 @@
+When a language model is disturbed, does it hold on to the right word?
+
+In December 2023, I began studying Transformer attention. On 2 January 2024, I put a discrete form of the Leibniz product rule into a prototype to describe how a product varies as its two factors change. The next day I tried a different idea. That is the one I have since tested.
+
+To compare two lists of numbers, my mechanism looks at where they rise and fall together. Take the sequence 2, 5, 4. If it shifts to 12, 15, 14, it still rises by 3 and falls by 1. That raises a practical question. If neighboring values inside a model shift by nearly the same amount, can it still predict the right word?
+
+I had to discard my earliest scores. When I inspected the saved models, I found they were averaging word representations without running my attention calculation. I rebuilt the mechanism, then checked which word it ranked first and whether that word actually appeared next in the text.
+
+After an initial experiment on TinyStories, I repeated the test on 512 new passages with 30 paired initializations. On the undisturbed text, my mechanism and standard attention each got about 32 words right out of 100. I then introduced a disturbance that varied smoothly from one coordinate to the next, without changing a letter of the stories.
+
+My mechanism still matched 31.67% of the words, compared with 16.64% for standard attention and 10.28% for the differential attention operator from Ye and colleagues. Of every 100 words my model originally got right, it kept about 97. Then I shuffled the exact same disturbance values. Its score fell to 12.28%.
+
+I also looked for the limits. On WikiText-2, where the models could build each word from smaller pieces, mine matched 5.52% of the words under the disturbance, compared with 5.89% for Ye. That gap was too small to distinguish the two methods reliably. I also tried detecting low concentrations of adenine in Raman spectra measured across 15 laboratories. Where the spectral background changed the most, conventional baseline correction did better than my method.
+
+On these short stories, comparing changes between neighboring coordinates protected predictions the model was already getting right. Shuffling the noise values was enough to remove that advantage.

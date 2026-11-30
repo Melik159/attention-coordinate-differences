@@ -1,6 +1,6 @@
 # Quand les différences entre coordonnées d’attention stabilisent-elles les prédictions ?
 
-Recherche indépendante de Mélik Lemariey. Édition privée pour relecture du 30 novembre 2026. [Prépublication française](paper/fr/preprint.pdf) · [English preprint](paper/en/preprint.pdf) · [Brouillon LinkedIn français](publications/linkedin_fr.md).
+Recherche indépendante de Mélik Lemariey. Édition privée pour relecture du 30 novembre 2026. [Prépublication française](paper/fr/preprint.pdf) · [English preprint](paper/en/preprint.pdf) · [Brouillon LinkedIn français](publications/linkedin_fr.md) · [Texte LinkedIn à copier](publications/linkedin_fr.txt).
 
 Sous une dérive lisse injectée dans les requêtes et les clés, le mécanisme de différences entre coordonnées obtient une perte de test plus basse que l’attention standard, l’opérateur de Ye et le centrage sur TinyStories et WikiText-2. Lorsque l’on permute les mêmes valeurs de perturbation, le centrage reprend l’avantage sur les deux corpus. Sur TinyStories intact, Ye obtient la meilleure moyenne. Un essai complémentaire en spectroscopie est documenté ci-dessous. La maintenance vibratoire reste à tester.
 
